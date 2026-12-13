@@ -14,6 +14,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<EmbeddingService>();
+builder.Services.AddSingleton<DocumentTextExtractor>();
+builder.Services.AddHttpClient<QdrantVectorStore>();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseInMemoryDatabase("EmbeddingsDb"));
 

@@ -22,3 +22,24 @@ Content-Type: application/json
 	"question": "How many annual leave days do employees receive?",
 	"topK": 3
 }
+
+###
+
+POST {{MyFirstAiChat_HostAddress}}/api/documents/upload
+Content-Type: multipart/form-data; boundary=rag-upload-boundary
+
+--rag-upload-boundary
+Content-Disposition: form-data; name="file"; filename="sample.pdf"
+Content-Type: application/pdf
+
+< ./sample.pdf
+--rag-upload-boundary--
+
+###
+
+POST {{MyFirstAiChat_HostAddress}}/api/documents/ask
+Content-Type: application/json
+
+{
+	"question": "What are the main points in the uploaded document?"
+}
